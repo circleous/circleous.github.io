@@ -3,7 +3,7 @@
 While WASM&amp;rsquo;s instruction set keeps things simple (except for those vectors and floating-point numbers!),
 the stack machine design can sometimes lead to less-than-optimal code after decompilation.&lt;/p&gt;
 &lt;p&gt;Take a look at this code snippet: (taken from revsite2 challenge LITCTF 2024)&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#c0caf5;background-color:#1a1b26;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"&gt;&lt;code class="language-c" data-lang="c"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#bb9af7"&gt;static&lt;/span&gt; &lt;span style="color:#41a6b5"&gt;void&lt;/span&gt; &lt;span style="color:#7aa2f7"&gt;w2c_visit_ad&lt;/span&gt;(Z_revsite2_instance_t&lt;span style="color:#9ece6a;font-weight:bold"&gt;*&lt;/span&gt; instance) {
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#c0caf5;background-color:#1a1b26;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-c" data-lang="c"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#bb9af7"&gt;static&lt;/span&gt; &lt;span style="color:#41a6b5"&gt;void&lt;/span&gt; &lt;span style="color:#7aa2f7"&gt;w2c_visit_ad&lt;/span&gt;(Z_revsite2_instance_t&lt;span style="color:#9ece6a;font-weight:bold"&gt;*&lt;/span&gt; instance) {
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#414868;font-style:italic"&gt;// [SNIP]
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; FUNC_PROLOGUE;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#414868;font-style:italic"&gt;/* push rbp */&lt;/span&gt;
