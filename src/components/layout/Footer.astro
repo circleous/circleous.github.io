@@ -1,13 +1,14 @@
 ---
+import SocialList from "@/components/SocialList.astro";
 import { menuLinks, siteConfig } from "@/site.config";
 
 const year = new Date().getFullYear();
 ---
 
 <footer
-	class="text-muted mt-auto flex w-full flex-col items-center justify-center gap-y-2 pt-20 pb-6 text-center align-top text-sm sm:flex-row sm:justify-between sm:text-xs"
+	class="text-muted mt-auto flex w-full flex-col items-center gap-y-3 pt-20 pb-6 text-center text-sm sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-x-4 sm:text-xs"
 >
-	<div class="me-0 sm:me-4">
+	<div class="sm:justify-self-start sm:text-start">
 		&copy; {year} {siteConfig.author}. Licensed under{" "}
 		<a
 			class="hover:text-global-text underline underline-offset-2"
@@ -16,7 +17,8 @@ const year = new Date().getFullYear();
 			target="_blank">CC0</a
 		>.
 	</div>
-	<nav aria-label="Footer" class="sm:divide-border flex gap-x-2 sm:gap-x-0 sm:divide-x">
+	<SocialList />
+	<nav aria-label="Footer" class="sm:divide-border flex gap-x-2 sm:justify-self-end sm:gap-x-0 sm:divide-x">
 		{
 			menuLinks.map((link) => (
 				<a class="hover:text-global-text px-4 py-2 hover:underline sm:py-0" href={link.path}>

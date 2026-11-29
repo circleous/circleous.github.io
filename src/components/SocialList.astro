@@ -13,30 +13,27 @@ const socialLinks: {
 	name: string;
 }[] = [
 	{
-		friendlyName: "Github",
+		friendlyName: "GitHub",
 		link: "https://github.com/circleous",
 		name: "mdi:github",
 	},
 ];
 ---
 
-<div class="flex flex-wrap items-end gap-x-2">
-	<p class="text-muted">Find me on</p>
-	<ul class="flex flex-1 items-center gap-x-2 sm:flex-initial">
-		{
-			socialLinks.map(({ friendlyName, isWebmention, link, name }) => (
-				<li class="flex">
-					<a
-						class="hover:text-link inline-block"
-						href={link}
-						rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
-						target="_blank"
-					>
-						<Icon aria-hidden="true" class="h-7 w-7" focusable="false" name={name} />
-						<span class="sr-only">{friendlyName}</span>
-					</a>
-				</li>
-			))
-		}
-	</ul>
-</div>
+<ul class="flex items-center justify-center gap-x-3" aria-label="Social links">
+	{
+		socialLinks.map(({ friendlyName, isWebmention, link, name }) => (
+			<li class="flex">
+				<a
+					class="hover:text-accent inline-block"
+					href={link}
+					rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
+					target="_blank"
+				>
+					<Icon aria-hidden="true" class="size-5" focusable="false" name={name} />
+					<span class="sr-only">{friendlyName}</span>
+				</a>
+			</li>
+		))
+	}
+</ul>

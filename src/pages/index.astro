@@ -2,7 +2,6 @@
 import type { CollectionEntry } from "astro:content";
 import { Icon } from "astro-icon/components";
 import LangBadge from "@/components/LangBadge.astro";
-import SocialList from "@/components/SocialList.astro";
 import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { siteConfig } from "@/site.config";
@@ -46,9 +45,9 @@ if (pinned.length > 0) {
 ---
 
 <PageLayout meta={{ title: "Home" }}>
-	<section>
+	<section class="border-border bg-surface rounded-lg border p-5 sm:p-6">
 		<h1 class="sr-only">{siteConfig.author}</h1>
-		<p class="text-accent-2 font-serif text-xl leading-snug sm:text-2xl">
+		<p class="font-serif text-base leading-relaxed">
 			security r&amp;d; ctf player w/{" "}
 			<a class="cactus-link" href="https://valgrindc.tf" rel="noreferrer" target="_blank">valgrind</a>;
 			vuln research
@@ -59,9 +58,6 @@ if (pinned.length > 0) {
 				More on the about page
 			</span>
 		</a>
-		<div class="mt-5">
-			<SocialList />
-		</div>
 	</section>
 
 	{
@@ -74,7 +70,7 @@ if (pinned.length > 0) {
 							<li class="flex items-baseline gap-3">
 								<Icon
 									aria-hidden="true"
-									class="text-muted relative top-0.5 h-[1.1em] w-[1.1em] shrink-0"
+									class="text-muted relative top-0.5 size-5 shrink-0"
 									focusable="false"
 									name={section.icon}
 								/>
