@@ -47,19 +47,19 @@ if (pinned.length > 0) {
 
 <PageLayout meta={{ title: "Home" }}>
 	<section>
-		<h1 class="title text-4xl sm:text-5xl">{siteConfig.author}</h1>
-		<p class="text-muted mt-2 font-serif text-lg italic">
+		<h1 class="sr-only">{siteConfig.author}</h1>
+		<p class="text-accent-2 font-serif text-xl leading-snug sm:text-2xl">
 			security r&amp;d; ctf player w/{" "}
 			<a class="cactus-link" href="https://valgrindc.tf" rel="noreferrer" target="_blank">valgrind</a>;
 			vuln research
 		</p>
-		<a class="group mt-4 inline-flex items-center gap-1.5" href="/about/">
+		<a class="group mt-3 inline-flex items-center gap-1.5" href="/about/">
 			<Icon aria-hidden="true" class="h-4 w-4" focusable="false" name="mdi:arrow-right" />
 			<span class="decoration-accent underline decoration-wavy decoration-from-font underline-offset-4 group-hover:decoration-2">
 				More on the about page
 			</span>
 		</a>
-		<div class="mt-6">
+		<div class="mt-5">
 			<SocialList />
 		</div>
 	</section>
@@ -67,7 +67,7 @@ if (pinned.length > 0) {
 	{
 		sections.map((section) =>
 			section.posts.length > 0 ? (
-				<section class="mt-14">
+				<section class="mt-12">
 					<h2 class="title mb-5">{section.title}</h2>
 					<ul class="space-y-3" role="list">
 						{section.posts.map((post) => (

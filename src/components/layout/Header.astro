@@ -1,11 +1,12 @@
 ---
+import { Icon } from "astro-icon/components";
 import Search from "@/components/Search.astro";
 import ThemePicker from "@/components/ThemePicker.astro";
 import { menuLinks, siteConfig } from "@/site.config";
 ---
 
 <header
-	class:list={["group relative mb-20 flex items-center sm:mb-24", siteConfig.showLogo && "sm:ps-14"]}
+	class:list={["group relative mb-10 flex items-center sm:mb-14", siteConfig.showLogo && "sm:ps-14"]}
 	id="main-header"
 >
 	<div class="flex sm:flex-col sm:items-start">
@@ -16,22 +17,12 @@ import { menuLinks, siteConfig } from "@/site.config";
 		>
 			{
 				siteConfig.showLogo && (
-					<svg
+					<Icon
 						aria-hidden="true"
 						class="text-accent me-2.5 h-7 w-7 sm:absolute sm:-inset-s-14 sm:top-0.5 sm:me-0 sm:h-9 sm:w-9"
-						fill="none"
 						focusable="false"
-						stroke="currentColor"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						viewBox="0 0 24 24"
-						xmlns="http://www.w3.org/2000/svg"
-					>
-						<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
-						<path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
-						<path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
-					</svg>
+						name="logo"
+					/>
 				)
 			}
 			<span class="text-accent-2 font-serif text-xl font-semibold tracking-tight sm:text-2xl">{siteConfig.title}</span>
