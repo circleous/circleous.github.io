@@ -8,7 +8,7 @@
 		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
 	</head>
 	<body>
-		<!-- Static page on purpose: loading the CMS from an .astro page lets the dev server reload it mid-save. -->
+		<!-- This is a static file because the Astro dev server reloads .astro pages when files change, which can interrupt a CMS save. -->
 		<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
 	</body>
 </html>
