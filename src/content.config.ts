@@ -43,7 +43,6 @@ const post = defineCollection({
 		}),
 });
 
-// standalone pages such as /about/, one Markdown file each
 const page = defineCollection({
 	loader: glob({ base: "./content/pages", pattern: "**/*.{md,mdx}" }),
 	schema: z.object({

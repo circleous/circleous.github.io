@@ -25,7 +25,7 @@ export default defineConfig({
 	image: {
 		domains: ["webmention.io"],
 	},
-	// Self-hosted at build time; families are exposed as CSS variables used in src/styles/global.css
+	// Astro downloads these fonts at build time and serves them from the site. src/styles/global.css uses each cssVariable, so rename both together.
 	fonts: [
 		{
 			name: "Literata",
@@ -69,7 +69,7 @@ export default defineConfig({
 			icon: "public/icon.svg", // the source for generating favicon & icons
 			icons: [
 				{
-					src: "icons/apple-touch-icon.png", // used in src/components/BaseHead.astro L:26
+					src: "icons/apple-touch-icon.png", // referenced by the apple-touch-icon link in src/components/BaseHead.astro
 					sizes: "180x180",
 					type: "image/png",
 				},

@@ -28,10 +28,10 @@ jobs:
       - name: Check
         run: pnpm astro check
 
-      # `build` runs `astro build`, then the `postbuild` script indexes the site with Pagefind
       - name: Build
         run: pnpm build
 
+      # The `postbuild` script creates the Pagefind search index. Fail here so that a skipped script cannot deploy a site without search.
       - name: Verify search index
         run: test -f dist/pagefind/pagefind.js
 

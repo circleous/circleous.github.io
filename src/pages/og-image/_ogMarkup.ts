@@ -1,7 +1,7 @@
 import { html } from "satori-html";
 import { siteConfig } from "@/site.config";
 
-// Dark theme colours from src/styles/global.css (satori needs literal hex values).
+// Satori cannot read CSS variables, so these are the dark theme colours from src/styles/global.css as hex. Update both together.
 // Use https://og-playground.vercel.app/ to iterate on the design.
 export const ogMarkup = (title: string, pubDate: string) =>
 	html`<div tw="flex flex-col w-full h-full bg-[#101317] text-[#9b9fa5]">

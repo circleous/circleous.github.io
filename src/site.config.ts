@@ -42,7 +42,8 @@ export const accents: Accent[] = [
 	{ name: "green", label: "Green", light: "oklch(50% 0.12 150)", dark: "oklch(80% 0.13 150)" },
 ];
 
-// Page background per theme, mirrored into <meta name="theme-color"> so mobile browser chrome matches.
+// Page background per theme. ThemeProvider.astro copies it into <meta name="theme-color"> to color the mobile browser bar.
+// Keep each value equal to --color-global-bg for that theme in src/styles/global.css.
 export const themeColors: Record<ThemeName, string> = {
 	light: "#fbfaf7",
 	sepia: "#f7eedb",

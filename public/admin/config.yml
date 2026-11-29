@@ -1,6 +1,6 @@
-# Sveltia CMS — https://sveltiacms.app/en/docs/
+# Sveltia CMS config. Docs: https://sveltiacms.app/en/docs/
 # Live: https://blog.circleo.us/admin/   Local (`pnpm dev`): http://localhost:4321/admin/index.html
-# Field names and limits must stay in sync with src/content.config.ts, or builds fail on save.
+# Field names and limits must match src/content.config.ts. A mismatch fails the build that runs after each CMS save.
 
 app_title: circleous CMS
 logo:
@@ -21,13 +21,13 @@ backend:
     uploadMedia: 'post: upload "{{path}}"'
     deleteMedia: 'post: delete "{{path}}"'
 
-# Required by the CMS; unused in practice since posts keep their images beside index.md.
+# The CMS requires a global media folder. Posts and pages override it and store images beside their Markdown file, so this folder stays empty.
 media_folder: public/images
 public_folder: /images
 
 media_libraries:
   all:
-    # Runs in the browser before upload, so phone photos (incl. iPhone HEIC) land as small WebP files.
+    # The browser converts each image before upload, so phone photos, including iPhone HEIC files, are committed as WebP at most 1600px wide.
     transformations:
       raster_image:
         format: webp
@@ -49,7 +49,7 @@ collections:
     label_singular: Post
     icon: article
     folder: content/posts
-    # One folder per post, images beside index.md; URL becomes /posts/<slug>/.
+    # Each post is a folder that holds index.md and its images. Astro resolves the relative image paths and optimizes the images.
     path: '{{slug}}/index'
     media_folder: ''
     public_folder: ''
@@ -107,7 +107,7 @@ collections:
   - name: pages
     label: Pages
     icon: description
-    # images land next to the page's Markdown file, like posts
+    # Store images beside the page's Markdown file, as posts do, so that Astro optimizes them.
     media_folder: ''
     public_folder: ''
     format: yaml-frontmatter

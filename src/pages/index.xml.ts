@@ -1,2 +1,2 @@
-// Hugo served the post feed here; keep it alive for existing subscribers.
+// The Hugo site served the post feed at /index.xml. This route keeps that URL working for existing subscribers.
 export { GET } from "./rss.xml";
