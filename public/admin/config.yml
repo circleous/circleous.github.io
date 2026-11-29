@@ -1,0 +1,130 @@
+# Sveltia CMS — https://sveltiacms.app/en/docs/
+# Live: https://blog.circleo.us/admin/   Local (`pnpm dev`): http://localhost:4321/admin/index.html
+# Field names and limits must stay in sync with src/content.config.ts, or builds fail on save.
+
+app_title: circleous CMS
+logo:
+  src: /icon.svg
+site_url: https://blog.circleo.us
+display_url: https://blog.circleo.us
+
+backend:
+  name: github
+  repo: circleous/circleous.github.io
+  branch: master
+  # Sign in with a fine-grained personal access token (this repo only, Contents: read & write).
+  auth_methods: [token]
+  commit_messages:
+    create: 'post: create {{collection}} "{{slug}}"'
+    update: 'post: update {{collection}} "{{slug}}"'
+    delete: 'post: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'post: upload "{{path}}"'
+    deleteMedia: 'post: delete "{{path}}"'
+
+# Required by the CMS; unused in practice since posts keep their images beside index.md.
+media_folder: public/images
+public_folder: /images
+
+media_libraries:
+  all:
+    # Runs in the browser before upload, so phone photos (incl. iPhone HEIC) land as small WebP files.
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 1600
+
+output:
+  # Without this, empty optional fields are written as "" and fail the Zod schema.
+  omit_empty_optional_fields: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  maxlength: 80
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    icon: article
+    folder: content/posts
+    # One folder per post, images beside index.md; URL becomes /posts/<slug>/.
+    path: '{{slug}}/index'
+    media_folder: ''
+    public_folder: ''
+    create: true
+    format: yaml-frontmatter
+    extension: md
+    summary: "{{title}} — {{publishDate | date('YYYY-MM-DD')}}"
+    sortable_fields:
+      - { field: publishDate, label: Published, default_sort: desc }
+      - title
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    preview_path: '/posts/{{slug}}/'
+    fields:
+      - { name: title, label: Title, widget: string, maxlength: 60 }
+      - name: description
+        label: Description
+        widget: text
+        required: false
+        hint: One or two sentences for search results and link previews.
+      - name: publishDate
+        label: Publish date
+        widget: datetime
+        input_timezone: Asia/Jakarta
+        default: '{{now}}'
+      - name: updatedDate
+        label: Updated date
+        widget: datetime
+        input_timezone: Asia/Jakarta
+        required: false
+      - { name: tags, label: Tags, widget: list, required: false, hint: 'Lowercase, e.g. pwn, ctf-writeup' }
+      - name: lang
+        label: Language
+        widget: select
+        options:
+          - { label: English, value: en }
+          - { label: Bahasa Indonesia, value: id }
+        default: en
+      - { name: draft, label: Draft, widget: boolean, default: false, hint: Drafts are committed but hidden from the site. }
+      - { name: pinned, label: Pinned, widget: boolean, default: false, required: false }
+      - name: coverImage
+        label: Cover image
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: src, label: Image, widget: image }
+          - { name: alt, label: Alt text, widget: string }
+      - name: body
+        label: Body
+        widget: richtext
+        modes: [rich_text, raw]
+        editor_components: [code-block, image, table, hr]
+
+  - name: pages
+    label: Pages
+    icon: description
+    # images land next to the page's Markdown file, like posts
+    media_folder: ''
+    public_folder: ''
+    format: yaml-frontmatter
+    files:
+      - name: about
+        label: About
+        file: content/pages/about.md
+        preview_path: /about/
+        fields:
+          - { name: title, label: Title, widget: string, maxlength: 60 }
+          - name: description
+            label: Description
+            widget: text
+            required: false
+            hint: Shown in search results and link previews.
+          - name: body
+            label: Body
+            widget: richtext
+            modes: [rich_text, raw]
+            editor_components: [code-block, image, table, hr]

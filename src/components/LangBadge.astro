@@ -1,0 +1,28 @@
+---
+import { siteConfig } from "@/site.config";
+
+interface Props {
+	lang: string;
+	class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+// only flag entries written in something other than the site's main language
+const show = lang !== siteConfig.lang;
+const name = new Intl.DisplayNames([siteConfig.lang], { type: "language" }).of(lang) ?? lang;
+---
+
+{
+	show && (
+		<span
+			class:list={[
+				"border-border text-muted inline-block rounded border px-1 align-middle font-sans text-[0.625rem] leading-4 font-semibold tracking-wider uppercase",
+				className,
+			]}
+			title={`Written in ${name}`}
+		>
+			<span aria-hidden="true">{lang}</span>
+			<span class="sr-only">(written in {name})</span>
+		</span>
+	)
+}

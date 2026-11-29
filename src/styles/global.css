@@ -1,0 +1,210 @@
+@layer theme, base, pagefind, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* tailwind to ignore satori generated og-image */
+@source not "../pages/og-image";
+/* config for tailwindcss-typography plugin */
+@config "../../tailwind.config.ts";
+
+/* selector-based theme variants; colours themselves come from the tokens below */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant sepia (&:where([data-theme="sepia"], [data-theme="sepia"] *));
+
+/* registered so theme/accent switches can transition between colours */
+@property --color-global-bg {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(98.5% 0.004 90);
+}
+@property --color-global-text {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(25% 0.012 260);
+}
+@property --color-muted {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(48% 0.012 260);
+}
+@property --color-link {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(50% 0.1 190);
+}
+@property --color-accent {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(50% 0.1 190);
+}
+@property --color-accent-2 {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(20% 0.012 260);
+}
+@property --color-quote {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(48% 0.012 260);
+}
+@property --color-surface {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(96.2% 0.006 90);
+}
+@property --color-border {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(90% 0.006 90);
+}
+
+/* light theme values double as the defaults */
+@theme {
+	--color-global-bg: oklch(98.5% 0.004 90);
+	--color-global-text: oklch(25% 0.012 260);
+	--color-muted: oklch(48% 0.012 260);
+	--color-link: var(--color-accent);
+	--color-accent: oklch(50% 0.1 190);
+	--color-accent-2: oklch(20% 0.012 260);
+	--color-quote: oklch(48% 0.012 260);
+	--color-surface: oklch(96.2% 0.006 90);
+	--color-border: oklch(90% 0.006 90);
+}
+
+/* families come from Astro's Fonts API (astro.config.ts), exposed as --font-<name> on :root */
+@theme inline {
+	--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+	--font-serif: var(--font-literata), ui-serif, Georgia, Cambria, serif;
+	--font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+	html {
+		color-scheme: light;
+		accent-color: var(--color-accent);
+		scrollbar-gutter: stable;
+
+		/* teal; overridden per accent by the generated rules in ThemeProvider.astro */
+		--accent-light: oklch(50% 0.1 190);
+		--accent-dark: oklch(80% 0.11 190);
+		--color-accent: var(--accent-light);
+
+		&[data-theme="sepia"] {
+			color-scheme: light;
+			--color-global-bg: oklch(95% 0.027 85);
+			--color-global-text: oklch(32% 0.035 60);
+			--color-muted: oklch(47% 0.035 65);
+			--color-accent: oklch(50% 0.13 45);
+			--color-accent-2: oklch(26% 0.035 55);
+			--color-quote: oklch(47% 0.035 65);
+			--color-surface: oklch(91.5% 0.032 82);
+			--color-border: oklch(85% 0.035 80);
+		}
+
+		&[data-theme="dark"] {
+			color-scheme: dark;
+			--color-global-bg: oklch(18.5% 0.01 260);
+			--color-global-text: oklch(92% 0.008 90);
+			--color-muted: oklch(70% 0.01 260);
+			--color-accent: var(--accent-dark);
+			--color-accent-2: oklch(96% 0.006 90);
+			--color-quote: oklch(70% 0.01 260);
+			--color-surface: oklch(22.5% 0.012 260);
+			--color-border: oklch(30% 0.012 260);
+		}
+
+		--color-mode-transition-duration: 300ms;
+		--color-mode-transition-easing: ease-in-out;
+
+		transition:
+			--color-global-bg var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-global-text var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-muted var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-accent var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-accent-2 var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-quote var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-surface var(--color-mode-transition-duration) var(--color-mode-transition-easing),
+			--color-border var(--color-mode-transition-duration) var(--color-mode-transition-easing);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			transition: none;
+		}
+	}
+
+	body {
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background-color: color-mix(in oklch, var(--color-accent) 28%, transparent);
+	}
+
+	code,
+	kbd,
+	pre,
+	samp {
+		font-variant-ligatures: none;
+	}
+
+	:target {
+		scroll-margin-block: 5ex;
+	}
+
+	@view-transition {
+		navigation: auto;
+	}
+
+	/* Astro image responsive styles, modified from -> https://docs.astro.build/en/guides/images/#responsive-image-styles */
+	:where([data-astro-image]) {
+		object-fit: var(--fit);
+		object-position: var(--pos);
+	}
+	[data-astro-image="full-width"] {
+		width: 100%;
+	}
+	[data-astro-image="constrained"] {
+		max-width: 100%;
+	}
+}
+
+@layer components {
+	@import "./components/admonition.css";
+	@import "./components/github-card.css";
+
+	.cactus-link {
+		@apply decoration-accent/40 hover:decoration-accent underline underline-offset-3 hover:decoration-2;
+	}
+
+	.title {
+		@apply text-accent-2 font-serif text-2xl font-semibold tracking-tight sm:text-3xl;
+	}
+}
+
+@utility prose {
+	--tw-prose-body: var(--color-global-text);
+	--tw-prose-headings: var(--color-accent-2);
+	--tw-prose-lead: var(--color-muted);
+	--tw-prose-links: var(--color-accent);
+	--tw-prose-bold: var(--color-accent-2);
+	--tw-prose-counters: var(--color-muted);
+	--tw-prose-bullets: var(--color-muted);
+	--tw-prose-hr: var(--color-border);
+	--tw-prose-quotes: var(--color-global-text);
+	--tw-prose-quote-borders: var(--color-accent);
+	--tw-prose-captions: var(--color-muted);
+	--tw-prose-code: var(--color-accent-2);
+	--tw-prose-th-borders: var(--color-border);
+	--tw-prose-td-borders: var(--color-border);
+}
+
+/*
+	Unlayered on purpose: Expressive Code resets its descendants with `all: revert`,
+	which beats any layered rule. Ligatures off so `->`, `!=`, `<=` show exactly as typed.
+*/
+.expressive-code .frame pre {
+	font-variant-ligatures: none;
+}

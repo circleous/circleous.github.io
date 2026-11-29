@@ -1,9 +1,10 @@
-+++
-title = 'Ngadimin dari HackToday 2019'
-date = '2019-08-25T00:00:00+07:00'
-draft = false
-tags = ['rant']
-+++
+---
+title: Ngadimin dari HackToday 2019
+publishDate: 2019-08-25T00:00:00+07:00
+tags: [rant]
+lang: id
+draft: false
+---
 
 ![logo](hacktoday-logo.png)_codepwnda ini bukan nama baru CSI, bukan juga organisasi atau pun komunitas baru._
 

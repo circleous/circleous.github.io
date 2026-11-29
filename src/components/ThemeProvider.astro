@@ -1,0 +1,82 @@
+---
+import { accents, siteConfig, themeColors } from "@/site.config";
+
+const accentCss = accents
+	.map((a) => `html[data-accent="${a.name}"]{--accent-light:${a.light};--accent-dark:${a.dark}}`)
+	.join("");
+
+const accentNames = accents.map((a) => a.name);
+const defaultAccent = siteConfig.defaultAccent;
+---
+
+<meta name="theme-color" content={themeColors.light} />
+<style is:inline set:html={accentCss} />
+
+{/* Inlined and parser-blocking so the stored theme applies before first paint (no flash). */}
+<script is:inline define:vars={{ accentNames, defaultAccent, themeColors }}>
+	const THEMES = ["light", "sepia", "dark"];
+	const root = document.documentElement;
+	const darkPref = window.matchMedia("(prefers-color-scheme: dark)");
+
+	// storage can throw (private mode, blocked site data); the page must still render
+	const store = {
+		get(key) {
+			try {
+				return localStorage.getItem(key);
+			} catch {
+				return null;
+			}
+		},
+		set(key, value) {
+			try {
+				localStorage.setItem(key, value);
+			} catch {}
+		},
+	};
+
+	/** "system" | "light" | "sepia" | "dark" */
+	function storedPref() {
+		const pref = store.get("theme");
+		return THEMES.includes(pref) ? pref : "system";
+	}
+
+	function applyTheme(pref) {
+		const theme = pref === "system" ? (darkPref.matches ? "dark" : "light") : pref;
+		root.dataset.theme = theme;
+		root.dataset.themePref = pref;
+		const meta = document.querySelector('meta[name="theme-color"]');
+		if (meta) meta.setAttribute("content", themeColors[theme]);
+	}
+
+	function applyAccent(accent) {
+		root.dataset.accent = accentNames.includes(accent) ? accent : defaultAccent;
+	}
+
+	applyTheme(storedPref());
+	applyAccent(store.get("accent"));
+
+	// fired by src/components/ThemePicker.astro
+	document.addEventListener("theme-change", (e) => {
+		const { theme, accent } = e.detail ?? {};
+		if (theme === "system" || THEMES.includes(theme)) {
+			store.set("theme", theme);
+			applyTheme(theme);
+		}
+		if (accentNames.includes(accent)) {
+			store.set("accent", accent);
+			applyAccent(accent);
+		}
+	});
+
+	darkPref.addEventListener("change", () => {
+		if (storedPref() === "system") applyTheme("system");
+	});
+
+	// page restored from bfcache may predate a change made in another tab
+	window.addEventListener("pageshow", (e) => {
+		if (e.persisted) {
+			applyTheme(storedPref());
+			applyAccent(store.get("accent"));
+		}
+	});
+</script>

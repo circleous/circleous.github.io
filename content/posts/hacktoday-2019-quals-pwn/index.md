@@ -1,9 +1,10 @@
-+++
-title = 'HackToday 2019 Quals - pwn'
-date = '2019-08-26T00:00:00+07:00'
-draft = false
-tags = ['ctf-writeup', 'editorial', 'pwn']
-+++
+---
+title: HackToday 2019 Quals - pwn
+publishDate: 2019-08-26T00:00:00+07:00
+tags: [ctf-writeup, editorial, pwn]
+lang: id
+draft: false
+---
 
 Ini akan menjadi seri ke-tiga pada seri _writeup_ HackToday 2019, kali ini saya akan menulis beberapa editorial untuk soal-soal pwn pada kualifikasi HackToday 2019.
 

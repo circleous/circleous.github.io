@@ -1,0 +1,117 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+import LangBadge from "@/components/LangBadge.astro";
+import SocialList from "@/components/SocialList.astro";
+import { getAllPosts } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
+import { siteConfig } from "@/site.config";
+import { collectionDateSort } from "@/utils/date";
+
+// posts carrying this tag go in their own section instead of "Recent"
+const CTF_TAG = "ctf-writeup";
+const MAX_PER_SECTION = 5;
+const MAX_PINNED = 3;
+
+const allPosts = (await getAllPosts()).sort(collectionDateSort);
+const monthYear = new Intl.DateTimeFormat(siteConfig.lang, { month: "short", year: "numeric" });
+const isWriteup = (p: CollectionEntry<"post">) => p.data.tags.includes(CTF_TAG);
+
+const pinned = allPosts.filter((p) => p.data.pinned).slice(0, MAX_PINNED);
+
+interface Section {
+	title: string;
+	icon: string;
+	posts: CollectionEntry<"post">[];
+	more?: { href: string; label: string };
+}
+
+const sections: Section[] = [
+	{
+		title: "Recent.",
+		icon: "mdi:pencil-outline",
+		posts: allPosts.filter((p) => !isWriteup(p)).slice(0, MAX_PER_SECTION),
+		more: { href: "/posts/", label: "All posts" },
+	},
+	{
+		title: "CTF writeups.",
+		icon: "mdi:flag-outline",
+		posts: allPosts.filter(isWriteup).slice(0, MAX_PER_SECTION),
+		more: { href: `/tags/${CTF_TAG}/`, label: "All writeups" },
+	},
+];
+
+if (pinned.length > 0) {
+	sections.unshift({ title: "Pinned.", icon: "mdi:pin-outline", posts: pinned });
+}
+---
+
+<PageLayout meta={{ title: "Home" }}>
+	<section>
+		<h1 class="title text-4xl sm:text-5xl">{siteConfig.author}</h1>
+		<p class="text-muted mt-2 font-serif text-lg italic">
+			security r&amp;d; ctf player w/{" "}
+			<a class="cactus-link" href="https://valgrindc.tf" rel="noreferrer" target="_blank">valgrind</a>;
+			vuln research
+		</p>
+		<a class="group mt-4 inline-flex items-center gap-1.5" href="/about/">
+			<Icon aria-hidden="true" class="h-4 w-4" focusable="false" name="mdi:arrow-right" />
+			<span class="decoration-accent underline decoration-wavy decoration-from-font underline-offset-4 group-hover:decoration-2">
+				More on the about page
+			</span>
+		</a>
+		<div class="mt-6">
+			<SocialList />
+		</div>
+	</section>
+
+	{
+		sections.map((section) =>
+			section.posts.length > 0 ? (
+				<section class="mt-14">
+					<h2 class="title mb-5">{section.title}</h2>
+					<ul class="space-y-3" role="list">
+						{section.posts.map((post) => (
+							<li class="flex items-baseline gap-3">
+								<Icon
+									aria-hidden="true"
+									class="text-muted relative top-0.5 h-[1.1em] w-[1.1em] shrink-0"
+									focusable="false"
+									name={section.icon}
+								/>
+								{/* meta sits under the title on phones and in a right-hand column from sm up */}
+								<div class="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
+									<a
+										class="hover:text-accent decoration-accent/40 font-serif text-lg font-medium underline-offset-4 hover:underline sm:flex-1"
+										href={`/posts/${post.id}/`}
+										lang={post.data.lang}
+									>
+										{post.data.draft && <span class="text-red-500">(Draft) </span>}
+										{post.data.title}
+									</a>
+									<span class="text-muted flex shrink-0 items-center gap-2 text-sm tabular-nums">
+										<LangBadge lang={post.data.lang} />
+										<time datetime={post.data.publishDate.toISOString()}>
+											{monthYear.format(post.data.publishDate)}
+										</time>
+									</span>
+								</div>
+							</li>
+						))}
+					</ul>
+					{section.more && (
+						<a
+							class="group text-accent-2 mt-6 inline-flex items-center gap-2 font-serif text-lg font-semibold"
+							href={section.more.href}
+						>
+							<Icon aria-hidden="true" class="h-5 w-5" focusable="false" name="mdi:arrow-right" />
+							<span class="decoration-accent underline decoration-wavy decoration-from-font underline-offset-6 group-hover:decoration-2">
+								{section.more.label}
+							</span>
+						</a>
+					)}
+				</section>
+			) : null,
+		)
+	}
+</PageLayout>

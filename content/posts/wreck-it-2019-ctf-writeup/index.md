@@ -1,9 +1,10 @@
-+++
-title = 'Wreck IT CTF 2019 Writeup'
-date = '2019-09-29T00:00:00+07:00'
-draft = false
-tags = ['ctf-writeup', 'rev', 'pwn']
-+++
+---
+title: Wreck IT CTF 2019 Writeup
+publishDate: 2019-09-29T00:00:00+07:00
+tags: [ctf-writeup, rev, pwn]
+lang: id
+draft: false
+---
 
 # 1ot
 

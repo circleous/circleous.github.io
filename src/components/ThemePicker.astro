@@ -1,0 +1,179 @@
+---
+import { Icon } from "astro-icon/components";
+import { accents } from "@/site.config";
+
+const themeOptions = [
+	{ value: "system", label: "Auto", icon: "mdi:monitor" },
+	{ value: "light", label: "Light", icon: "mdi:white-balance-sunny" },
+	{ value: "sepia", label: "Sepia", icon: "mdi:book-open-page-variant-outline" },
+	{ value: "dark", label: "Dark", icon: "mdi:weather-night" },
+];
+---
+
+<theme-picker class="ms-1">
+	<button
+		class="hover:text-accent relative flex h-9 w-9 cursor-pointer items-center justify-center p-1.5"
+		popovertarget="theme-panel"
+		type="button"
+	>
+		<span class="sr-only">Theme and accent colour</span>
+		<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="mdi:palette-outline" />
+	</button>
+	<div class="theme-panel font-sans" id="theme-panel" popover>
+		<form>
+			<fieldset>
+				<legend class="panel-label">Theme</legend>
+				<div class="segmented">
+					{
+						themeOptions.map((o) => (
+							<label>
+								<input class="peer sr-only" name="theme" type="radio" value={o.value} />
+								<span class="segment">
+									<Icon aria-hidden="true" class="h-4 w-4" focusable="false" name={o.icon} />
+									{o.label}
+								</span>
+							</label>
+						))
+					}
+				</div>
+			</fieldset>
+			<fieldset class="mt-4" data-accent-group>
+				<legend class="panel-label">Accent</legend>
+				<div class="flex flex-wrap gap-2">
+					{
+						accents.map((a) => (
+							<label title={a.label}>
+								<input class="peer sr-only" name="accent" type="radio" value={a.name} />
+								<span class="swatch" style={`--sw-light:${a.light};--sw-dark:${a.dark}`} />
+								<span class="sr-only">{a.label}</span>
+							</label>
+						))
+					}
+				</div>
+				<p class="text-muted sepia:block mt-3 hidden text-xs">Sepia uses its own accent.</p>
+			</fieldset>
+		</form>
+	</div>
+</theme-picker>
+
+<style>
+	@reference "../styles/global.css";
+
+	.theme-panel {
+		position: fixed;
+		inset: 4.5rem 1rem auto auto;
+		margin: 0;
+		width: min(19rem, calc(100vw - 2rem));
+		padding: 1rem;
+		border: 1px solid var(--color-border);
+		border-radius: 10px;
+		background: var(--color-global-bg);
+		color: var(--color-global-text);
+		box-shadow: 0 12px 32px -12px oklch(0% 0 0 / 0.25);
+	}
+
+	/* anchor the panel under its button where supported; otherwise it sits top-right */
+	@supports (position-anchor: --theme-btn) {
+		theme-picker button {
+			anchor-name: --theme-btn;
+		}
+		.theme-panel {
+			position-anchor: --theme-btn;
+			inset: auto;
+			top: calc(anchor(bottom) + 0.5rem);
+			right: max(1rem, anchor(right));
+		}
+	}
+
+	.panel-label {
+		@apply text-muted mb-2 text-xs font-semibold tracking-wide uppercase;
+	}
+
+	.segmented {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 2px;
+		padding: 2px;
+		border-radius: 8px;
+		background: var(--color-surface);
+	}
+
+	.segment {
+		@apply flex cursor-pointer flex-col items-center gap-1 rounded-md px-1 py-2 text-xs;
+	}
+
+	input:checked + .segment {
+		background: var(--color-global-bg);
+		color: var(--color-accent);
+		box-shadow: 0 0 0 1px var(--color-border);
+	}
+
+	input:focus-visible + .segment,
+	input:focus-visible + .swatch {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+
+	.swatch {
+		display: block;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 9999px;
+		cursor: pointer;
+		background: var(--sw-light);
+		box-shadow: inset 0 0 0 1px oklch(0% 0 0 / 0.12);
+	}
+
+	:global([data-theme="dark"]) .swatch {
+		background: var(--sw-dark);
+	}
+
+	input:checked + .swatch {
+		box-shadow:
+			0 0 0 2px var(--color-global-bg),
+			0 0 0 4px currentColor;
+	}
+
+	fieldset:disabled .swatch {
+		cursor: not-allowed;
+		opacity: 0.35;
+	}
+</style>
+
+<script>
+	class ThemePicker extends HTMLElement {
+		connectedCallback() {
+			const root = document.documentElement;
+			const form = this.querySelector("form");
+			const accentGroup = this.querySelector<HTMLFieldSetElement>("[data-accent-group]");
+			if (!form || !accentGroup) return;
+
+			const sync = () => {
+				const pref = root.dataset.themePref ?? "system";
+				for (const input of form.querySelectorAll<HTMLInputElement>("input[name='theme']")) {
+					input.checked = input.value === pref;
+				}
+				for (const input of form.querySelectorAll<HTMLInputElement>("input[name='accent']")) {
+					input.checked = input.value === root.dataset.accent;
+				}
+				accentGroup.disabled = root.dataset.theme === "sepia";
+			};
+
+			sync();
+
+			form.addEventListener("change", (e) => {
+				const input = e.target as HTMLInputElement;
+				// handled by ThemeProvider.astro, which persists and applies the choice
+				document.dispatchEvent(
+					new CustomEvent("theme-change", { detail: { [input.name]: input.value } }),
+				);
+			});
+
+			new MutationObserver(sync).observe(root, {
+				attributeFilter: ["data-theme", "data-theme-pref", "data-accent"],
+			});
+		}
+	}
+
+	customElements.define("theme-picker", ThemePicker);
+</script>
