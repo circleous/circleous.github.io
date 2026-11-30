@@ -9,17 +9,17 @@ import { menuLinks, siteConfig } from "@/site.config";
 	class:list={["group relative mb-6 flex items-center sm:mb-8", siteConfig.showLogo && "sm:ps-14"]}
 	id="main-header"
 >
-	<div class="flex sm:flex-col sm:items-start">
+	<div class="flex sm:relative sm:flex-col sm:items-start">
 		<a
 			aria-current={Astro.url.pathname === "/" ? "page" : false}
-			class="inline-flex items-center sm:relative sm:inline-block"
+			class="inline-flex items-center sm:inline-block"
 			href="/"
 		>
 			{
 				siteConfig.showLogo && (
 					<Icon
 						aria-hidden="true"
-						class="text-accent me-2.5 h-7 w-7 sm:absolute sm:-inset-s-14 sm:top-0.5 sm:me-0 sm:h-9 sm:w-9"
+						class="text-accent me-2.5 h-7 w-7 sm:absolute sm:-inset-s-14 sm:top-1/2 sm:-translate-y-1/2 sm:me-0 sm:h-9 sm:w-9"
 						focusable="false"
 						name="logo"
 					/>
